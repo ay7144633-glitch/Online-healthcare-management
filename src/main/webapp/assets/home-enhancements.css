@@ -178,8 +178,7 @@
     .home-nav { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "brand actions" "links links"; min-height: 0; gap: 5px 10px; padding: 10px 16px 7px; }
     .home-nav > .brand { grid-area: brand; }
     .home-nav-right { display: contents; }
-    .home-primary-nav { grid-area: links; justify-content: flex-start; gap: 18px; width: 100%; overflow-x: auto; padding: 2px 0 5px; scrollbar-width: none; }
-    .home-primary-nav::-webkit-scrollbar { display: none; }
+    .home-primary-nav { grid-area: links; flex-wrap: wrap; justify-content: flex-start; gap: 8px 14px; width: 100%; overflow: visible; padding: 2px 0 5px; }
     .home-primary-nav a { flex: 0 0 auto; font-size: 11px; }
     .home-nav-actions { grid-area: actions; gap: 14px; }
     .home-nav-actions .home-nav-link { font-size: 11px; }
