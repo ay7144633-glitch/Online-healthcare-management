@@ -4,10 +4,10 @@ A Java web application for coordinating patient appointments and clinic operatio
 
 ## Project team and contributions
 
-- **SPARSH ARORA** — Testing and project presentation.
-- **ADARSH SINGH** — Database and backend.
-- **DURGESH KUMAR MANDAL** — Doctor workspace and administrator workspace.
-- **ANURAG YADAV** — Public site and patient portal.
+- **[SPARSH ARORA](https://github.com/aalookaparatha112-debug)** — Testing and project presentation.
+- **[ADARSH SINGH](https://github.com/technorider533-cmyk)** — Database and backend.
+- **[DURGESH KUMAR MANDAL](https://github.com/amazingbrawling-prog)** — Doctor workspace and administrator workspace.
+- **[ANURAG YADAV](https://github.com/ay7144633-glitch)** — Public site and patient portal.
 
 ## Features
 
