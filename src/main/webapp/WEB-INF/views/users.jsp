@@ -55,15 +55,44 @@
     <div class="panel-heading">
         <div>
             <h2>All accounts</h2>
-            <p>Patient, doctor and administrator accounts in this system.</p>
+            <p>Find accounts by name, email, role, or access status.</p>
         </div>
     </div>
+
+    <form class="form-grid" method="get" action="${ctx}/admin/users">
+        <label>
+            Search
+            <input type="search" name="search" maxlength="190"
+                   value="<c:out value='${searchFilter}' />" placeholder="Name or email">
+        </label>
+        <label>
+            Role
+            <select name="role">
+                <option value="ALL" ${roleFilter == 'ALL' ? 'selected' : ''}>All roles</option>
+                <option value="PATIENT" ${roleFilter == 'PATIENT' ? 'selected' : ''}>Patient</option>
+                <option value="DOCTOR" ${roleFilter == 'DOCTOR' ? 'selected' : ''}>Doctor</option>
+                <option value="ADMIN" ${roleFilter == 'ADMIN' ? 'selected' : ''}>Administrator</option>
+            </select>
+        </label>
+        <label>
+            Status
+            <select name="status">
+                <option value="ALL" ${statusFilter == 'ALL' ? 'selected' : ''}>All statuses</option>
+                <option value="ACTIVE" ${statusFilter == 'ACTIVE' ? 'selected' : ''}>Active</option>
+                <option value="INACTIVE" ${statusFilter == 'INACTIVE' ? 'selected' : ''}>Inactive</option>
+            </select>
+        </label>
+        <div class="form-actions">
+            <button class="button button-primary" type="submit">Apply filters</button>
+            <a class="button button-secondary" href="${ctx}/admin/users">Clear</a>
+        </div>
+    </form>
 
     <c:choose>
         <c:when test="${empty users}">
             <div class="empty-state">
-                <strong>No accounts found</strong>
-                New accounts will appear here.
+                <strong>No matching accounts</strong>
+                Change or clear the filters to see other accounts.
             </div>
         </c:when>
         <c:otherwise>

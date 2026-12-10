@@ -109,7 +109,18 @@ public class DashboardServlet extends HttpServlet {
                 }
                 case "/admin/users" -> {
                     requireRole(current, "ADMIN");
-                    request.setAttribute("users", users.listAll());
+                    String searchFilter = request.getParameter("search");
+                    String roleFilter = normalizedFilter(request.getParameter("role"), "ALL");
+                    String statusFilter = normalizedFilter(request.getParameter("status"), "ALL");
+                    if (!List.of("ALL", "ADMIN", "DOCTOR", "PATIENT").contains(roleFilter)
+                            || !List.of("ALL", "ACTIVE", "INACTIVE").contains(statusFilter)) {
+                        response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Invalid account filters.");
+                        return;
+                    }
+                    request.setAttribute("searchFilter", searchFilter == null ? "" : searchFilter.trim());
+                    request.setAttribute("roleFilter", roleFilter);
+                    request.setAttribute("statusFilter", statusFilter);
+                    request.setAttribute("users", users.listAll(searchFilter, roleFilter, statusFilter));
                 }
                 case "/admin/settings" -> {
                     requireRole(current, "ADMIN");
@@ -224,6 +235,11 @@ public class DashboardServlet extends HttpServlet {
             }
         }
         throw new SecurityException("Role not permitted.");
+    }
+
+    /** Normalizes optional filter parameters and applies the supplied default. */
+    private String normalizedFilter(String value, String defaultValue) {
+        return value == null || value.isBlank() ? defaultValue : value.trim().toUpperCase(Locale.ROOT);
     }
 
     /** Builds chart points for appointment statuses and their share of the largest status count. */
