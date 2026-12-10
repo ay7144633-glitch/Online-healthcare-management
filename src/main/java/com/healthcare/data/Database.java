@@ -2,14 +2,17 @@ package com.healthcare.data;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.List;
 
-/** Provides MySQL connections and creates the application's tables at startup. */
+/** Provides MySQL connections and creates the application's tables and analytics indexes at startup. */
 public final class Database {
     /** Prevents instances of this connection utility class. */
     private Database() {
     }
+
 
     /** Opens a JDBC connection using the configured DB_* environment variables. */
     public static Connection getConnection() throws SQLException {
@@ -115,6 +118,31 @@ public final class Database {
             for (String sql : statements) {
                 statement.executeUpdate(sql);
             }
+            ensureIndex(connection, "users", "idx_users_created_at", "created_at");
+            ensureIndex(connection, "appointments", "idx_appointments_appointment_at", "appointment_at");
+        }
+    }
+
+    /** Adds an index to an existing table only when that named index is not already present. */
+    private static void ensureIndex(Connection connection, String table, String index, String column)
+            throws SQLException {
+        String lookupSql = "SELECT 1 FROM information_schema.statistics "
+                + "WHERE table_schema = DATABASE() AND table_name = ? AND index_name = ? "
+                + "AND column_name = ? LIMIT 1";
+        try (PreparedStatement lookup = connection.prepareStatement(lookupSql)) {
+            lookup.setString(1, table);
+            lookup.setString(2, index);
+            lookup.setString(3, column);
+            try (ResultSet results = lookup.executeQuery()) {
+                if (results.next()) {
+                    return;
+                }
+            }
+        }
+
+        // These identifiers are fixed by the initializer and never come from request data.
+        try (var statement = connection.createStatement()) {
+            statement.executeUpdate("CREATE INDEX " + index + " ON " + table + " (" + column + ")");
         }
     }
 }
