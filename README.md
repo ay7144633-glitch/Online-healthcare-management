@@ -9,6 +9,13 @@ A Java web application for coordinating patient appointments and clinic operatio
 - **[DURGESH KUMAR MANDAL](https://github.com/getjynxed)** — Doctor workspace and administrator workspace.
 - **[ANURAG YADAV](https://github.com/ay7144633-glitch)** — Public site and patient portal.
 
+## Merged pull requests
+
+- **Sparsh Arora:** [#3 — Test doctor availability ownership](https://github.com/ay7144633-glitch/Online-healthcare-management/pull/3)
+- **Adarsh Singh:** [#4 — Add upgrade-safe indexes for dashboard analytics](https://github.com/ay7144633-glitch/Online-healthcare-management/pull/4)
+- **Durgesh Kumar Mandal:** [#5 — Add search and filters to admin People](https://github.com/ay7144633-glitch/Online-healthcare-management/pull/5)
+- **Anurag Yadav:** [#1 — Prepare Carepoint for Review 2](https://github.com/ay7144633-glitch/Online-healthcare-management/pull/1), [#2 — Improve appointment integration test coverage](https://github.com/ay7144633-glitch/Online-healthcare-management/pull/2)
+
 ## Features
 
 - Public Carepoint home page with separate Patients, Doctors, Clinics, and How it works pages, plus clear sign-up and sign-in paths.
