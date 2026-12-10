@@ -118,6 +118,57 @@ public class UserRepository {
         return queryUsers("SELECT id, full_name, email, role, specialty, active FROM users ORDER BY created_at DESC");
     }
 
+    /** Lists accounts matching the supplied search text, role, and activation filters. */
+    public List<User> listAll(String search, String role, String status) throws SQLException {
+        String normalizedSearch = search == null ? "" : search.trim().toLowerCase(Locale.ROOT);
+        String normalizedRole = role == null || role.isBlank()
+                ? "ALL" : role.trim().toUpperCase(Locale.ROOT);
+        String normalizedStatus = status == null || status.isBlank()
+                ? "ALL" : status.trim().toUpperCase(Locale.ROOT);
+        if (!List.of("ALL", "ADMIN", "DOCTOR", "PATIENT").contains(normalizedRole)) {
+            throw new IllegalArgumentException("Choose a valid account role filter.");
+        }
+        if (!List.of("ALL", "ACTIVE", "INACTIVE").contains(normalizedStatus)) {
+            throw new IllegalArgumentException("Choose a valid account status filter.");
+        }
+
+        StringBuilder sql = new StringBuilder(
+                "SELECT id, full_name, email, role, specialty, active FROM users WHERE 1 = 1");
+        if (!normalizedSearch.isEmpty()) {
+            sql.append(" AND (LOWER(full_name) LIKE ? OR LOWER(email) LIKE ?)");
+        }
+        if (!normalizedRole.equals("ALL")) {
+            sql.append(" AND role = ?");
+        }
+        if (!normalizedStatus.equals("ALL")) {
+            sql.append(" AND active = ?");
+        }
+        sql.append(" ORDER BY created_at DESC");
+
+        List<User> matchingUsers = new ArrayList<>();
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql.toString())) {
+            int parameterIndex = 1;
+            if (!normalizedSearch.isEmpty()) {
+                String searchPattern = "%" + normalizedSearch + "%";
+                statement.setString(parameterIndex++, searchPattern);
+                statement.setString(parameterIndex++, searchPattern);
+            }
+            if (!normalizedRole.equals("ALL")) {
+                statement.setString(parameterIndex++, normalizedRole);
+            }
+            if (!normalizedStatus.equals("ALL")) {
+                statement.setBoolean(parameterIndex, normalizedStatus.equals("ACTIVE"));
+            }
+            try (ResultSet results = statement.executeQuery()) {
+                while (results.next()) {
+                    matchingUsers.add(mapUser(results));
+                }
+            }
+        }
+        return matchingUsers;
+    }
+
     /** Activates or deactivates a non-administrator account. */
     public void setActive(long id, boolean active) throws SQLException {
         try (Connection connection = Database.getConnection();
