@@ -24,7 +24,7 @@ public class AvailabilityRepository {
             statement.setLong(1, doctor.id());
             try (ResultSet results = statement.executeQuery()) {
                 while (results.next()) {
-                        blocks.add(mapAvailability(results));
+                    blocks.add(mapAvailability(results));
                 }
             }
         }
@@ -49,6 +49,9 @@ public class AvailabilityRepository {
 
     /** Publishes a future availability window after enforcing its allowed duration. */
     public void add(User doctor, LocalDateTime from, LocalDateTime to) throws SQLException {
+        if (doctor == null || from == null || to == null) {
+            throw new IllegalArgumentException("Choose a valid future availability window.");
+        }
         long minutes = Duration.between(from, to).toMinutes();
         // Enforce these limits in the repository as well as the form so non-UI requests follow the same rules.
         if (!from.isAfter(LocalDateTime.now()) || minutes < 30 || minutes > 720) {

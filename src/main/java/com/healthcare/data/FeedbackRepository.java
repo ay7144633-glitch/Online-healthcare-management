@@ -17,12 +17,15 @@ public class FeedbackRepository {
         if (rating < 1 || rating > 5) {
             throw new IllegalArgumentException("Choose a rating from 1 to 5.");
         }
+        if (comments != null && comments.length() > 1000) {
+            throw new IllegalArgumentException("Feedback comments must be 1,000 characters or fewer.");
+        }
         String sql = "INSERT INTO feedback (patient_id, doctor_id, rating, comments) "
                 + "SELECT ?, doctor_id, ?, ? FROM appointments WHERE patient_id = ? AND doctor_id = ? AND status = 'COMPLETED' LIMIT 1";
         try (Connection connection = Database.getConnection(); PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setLong(1, patient.id());
             statement.setInt(2, rating);
-            statement.setString(3, comments.trim());
+            statement.setString(3, comments == null || comments.isBlank() ? null : comments.trim());
             statement.setLong(4, patient.id());
             statement.setLong(5, doctorId);
             if (statement.executeUpdate() != 1) {

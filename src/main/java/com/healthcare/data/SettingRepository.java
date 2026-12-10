@@ -42,10 +42,19 @@ public class SettingRepository {
                 saveValue(statement, "clinic_phone", clinicPhone.trim());
                 saveValue(statement, "clinic_address", clinicAddress.trim());
                 connection.commit();
-            } catch (SQLException exception) {
-                connection.rollback();
+            } catch (SQLException | RuntimeException exception) {
+                rollback(connection, exception);
                 throw exception;
             }
+        }
+    }
+
+    /** Keeps rollback failures available without replacing the original database error. */
+    private void rollback(Connection connection, Exception originalFailure) {
+        try {
+            connection.rollback();
+        } catch (SQLException rollbackFailure) {
+            originalFailure.addSuppressed(rollbackFailure);
         }
     }
 

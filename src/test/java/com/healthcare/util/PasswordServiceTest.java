@@ -3,6 +3,7 @@ package com.healthcare.util;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import org.junit.jupiter.api.Test;
 
 /** Verifies password hashing, salt uniqueness, and malformed-hash handling. */
@@ -31,5 +32,11 @@ class PasswordServiceTest {
     @Test
     void rejectsMalformedHashes() {
         assertFalse(PasswordService.verify("password", "not-a-hash"));
+        assertFalse(PasswordService.verify("password", null));
+        assertFalse(PasswordService.verify(null, "210000:AAAAAAAAAAAAAAAAAAAAAA==:"
+                + "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="));
+        assertFalse(PasswordService.verify("password", "210000:AA==:AA=="));
+        assertFalse(PasswordService.verify("password", "1000001:AAAAAAAAAAAAAAAAAAAAAA==:"
+                + "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="));
     }
 }

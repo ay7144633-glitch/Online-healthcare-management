@@ -41,6 +41,7 @@ public class MedicalRecordRepository {
 
     /** Adds a visit note for an appointment managed by the specified doctor. */
     public void add(User doctor, long appointmentId, String diagnosis, String notes) throws SQLException {
+        validate(diagnosis, notes);
         String sql = "INSERT INTO medical_records (appointment_id, patient_id, doctor_id, diagnosis, notes) "
                 + "SELECT a.id, a.patient_id, a.doctor_id, ?, ? FROM appointments a "
                 + "WHERE a.id = ? AND a.doctor_id = ?";
@@ -57,6 +58,7 @@ public class MedicalRecordRepository {
 
     /** Updates a medical record only when it belongs to the specified doctor. */
     public void update(User doctor, long recordId, String diagnosis, String notes) throws SQLException {
+        validate(diagnosis, notes);
         String sql = "UPDATE medical_records SET diagnosis = ?, notes = ? WHERE id = ? AND doctor_id = ?";
         try (Connection connection = Database.getConnection(); PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setString(1, diagnosis.trim());
@@ -66,6 +68,15 @@ public class MedicalRecordRepository {
             if (statement.executeUpdate() != 1) {
                 throw new IllegalArgumentException("Record not found in your care.");
             }
+        }
+    }
+
+    /** Rejects visit-note text that is blank or exceeds the matching form and database limits. */
+    private void validate(String diagnosis, String notes) {
+        if (diagnosis == null || diagnosis.isBlank() || diagnosis.length() > 255
+                || notes == null || notes.isBlank() || notes.length() > 10_000) {
+            throw new IllegalArgumentException(
+                    "Enter a diagnosis (up to 255 characters) and visit notes (up to 10,000 characters).");
         }
     }
 }

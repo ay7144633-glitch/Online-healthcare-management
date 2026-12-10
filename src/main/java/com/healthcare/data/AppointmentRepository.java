@@ -139,7 +139,10 @@ public class AppointmentRepository {
 
     /** Reschedules an appointment after checking ownership, status, availability, and time conflicts. */
     public void reschedule(User actor, long appointmentId, LocalDateTime appointmentAt) throws SQLException {
-        if (!appointmentAt.isAfter(LocalDateTime.now())) {
+        if (actor == null) {
+            throw new IllegalArgumentException("A signed-in user is required.");
+        }
+        if (appointmentAt == null || !appointmentAt.isAfter(LocalDateTime.now())) {
             throw new IllegalArgumentException("Choose a future appointment time.");
         }
         String scope = switch (actor.role()) {
@@ -217,9 +220,18 @@ public class AppointmentRepository {
                 }
                 connection.commit();
             } catch (SQLException | RuntimeException exception) {
-                connection.rollback();
+                rollback(connection, exception);
                 throw exception;
             }
+        }
+    }
+
+    /** Keeps rollback failures available without replacing the exception that caused the rollback. */
+    private void rollback(Connection connection, Exception originalFailure) {
+        try {
+            connection.rollback();
+        } catch (SQLException rollbackFailure) {
+            originalFailure.addSuppressed(rollbackFailure);
         }
     }
 }

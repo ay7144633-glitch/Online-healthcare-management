@@ -72,7 +72,8 @@ public class PatientHistoryRepository {
 
     /** Rejects history entries with missing or excessively long text. */
     private void validate(String title, String details) {
-        if (title.isBlank() || title.length() > 160 || details.isBlank() || details.length() > 5000) {
+        if (title == null || title.isBlank() || title.length() > 160
+                || details == null || details.isBlank() || details.length() > 5000) {
             throw new IllegalArgumentException("Enter a title and details (up to 5,000 characters).");
         }
     }

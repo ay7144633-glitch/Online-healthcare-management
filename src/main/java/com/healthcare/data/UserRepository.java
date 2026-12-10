@@ -53,7 +53,7 @@ public class UserRepository {
     public User authenticate(String email, String password) throws SQLException {
         String sql = "SELECT id, full_name, email, password_hash, role, specialty, active FROM users WHERE email = ? AND active = TRUE";
         try (Connection connection = Database.getConnection(); PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setString(1, email.trim().toLowerCase());
+            statement.setString(1, email.trim().toLowerCase(Locale.ROOT));
             try (ResultSet results = statement.executeQuery()) {
                 if (results.next() && PasswordService.verify(password, results.getString("password_hash"))) {
                     return mapUser(results);
@@ -73,7 +73,7 @@ public class UserRepository {
         String sql = "INSERT INTO users (full_name, email, password_hash, role, specialty) VALUES (?, ?, ?, ?, ?)";
         try (Connection connection = Database.getConnection(); PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setString(1, fullName.trim());
-            statement.setString(2, email.trim().toLowerCase());
+            statement.setString(2, email.trim().toLowerCase(Locale.ROOT));
             statement.setString(3, PasswordService.hash(password));
             statement.setString(4, role);
             statement.setString(5, specialty == null || specialty.isBlank() ? null : specialty.trim());
@@ -85,7 +85,7 @@ public class UserRepository {
     public boolean existsByEmail(String email) throws SQLException {
         try (Connection connection = Database.getConnection();
              PreparedStatement statement = connection.prepareStatement("SELECT 1 FROM users WHERE email = ?")) {
-            statement.setString(1, email.trim().toLowerCase());
+            statement.setString(1, email.trim().toLowerCase(Locale.ROOT));
             try (ResultSet results = statement.executeQuery()) {
                 return results.next();
             }
@@ -170,7 +170,7 @@ public class UserRepository {
             if (hasClinicHistory(connection, id)) {
                 throw new IllegalArgumentException("This account has linked clinic history. Deactivate it instead of deleting it.");
             }
-                try (PreparedStatement statement = connection.prepareStatement("DELETE FROM users WHERE id = ?")) {
+            try (PreparedStatement statement = connection.prepareStatement("DELETE FROM users WHERE id = ?")) {
                 statement.setLong(1, id);
                 if (statement.executeUpdate() != 1) {
                     throw new IllegalArgumentException("Account not found or administrator accounts cannot be deleted here.");
@@ -184,7 +184,7 @@ public class UserRepository {
         String sql = "UPDATE users SET full_name = ?, email = ? WHERE id = ? AND role = 'PATIENT'";
         try (Connection connection = Database.getConnection(); PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setString(1, fullName.trim());
-            statement.setString(2, email.trim().toLowerCase());
+            statement.setString(2, email.trim().toLowerCase(Locale.ROOT));
             statement.setLong(3, user.id());
             statement.executeUpdate();
         }
