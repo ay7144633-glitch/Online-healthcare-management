@@ -91,13 +91,18 @@
         .screen-caption { padding: 12px 14px; color: var(--muted); background: var(--soft); border-radius: 5px; font-size: 9pt; line-height: 1.45; }
         .screen-caption strong { display: block; margin-bottom: 4px; color: var(--ink); font-size: 11pt; }
         .screen-grid.three { grid-template-columns: repeat(3, 1fr); }
+        .screen-grid.role-pair { grid-template-columns: repeat(2, 1fr); }
         .screen-grid.three .screen-frame { box-shadow: 0 12px 30px rgba(23, 53, 46, .08); }
         .screen-grid.three .screen-frame img { aspect-ratio: 16 / 9; object-fit: cover; }
+        .screen-grid.role-pair .screen-frame { box-shadow: 0 12px 30px rgba(23, 53, 46, .08); }
+        .screen-grid.role-pair .screen-frame img { aspect-ratio: 16 / 9; object-fit: cover; }
+        .screen-grid.admin-evidence .screen-frame { height: 300px; }
+        .screen-grid.admin-evidence .screen-frame img { height: 100%; object-fit: contain; }
         .visual-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
         .visual-list div { padding: 11px; border-top: 2px solid var(--green); background: var(--soft); }
         .visual-list strong { display: block; margin-bottom: 4px; font-size: 10pt; }
         .visual-list span { color: var(--muted); font-size: 8pt; line-height: 1.4; }
-        @media screen and (max-width: 900px) { .slide { width: calc(100vw - 24px); height: auto; min-height: 675px; margin: 12px auto; padding: 25px; } .cover-main { grid-template-columns: 1fr; } .cover-art { display: none; } .role-grid, .schema, .screen-grid, .screen-grid.three { grid-template-columns: 1fr; } .flow { grid-template-columns: 1fr; } .flow-step:not(:last-child)::after { top: auto; right: 50%; bottom: -21px; transform: rotate(90deg); } .architecture { grid-template-columns: 1fr; } .arch-icon { transform: rotate(90deg); } .tech-row { grid-template-columns: repeat(2, 1fr); } .relation { grid-column: auto; flex-wrap: wrap; } .quality-grid, .rubric, .visual-list { grid-template-columns: 1fr; } }
+        @media screen and (max-width: 900px) { .slide { width: calc(100vw - 24px); height: auto; min-height: 675px; margin: 12px auto; padding: 25px; } .cover-main { grid-template-columns: 1fr; } .cover-art { display: none; } .role-grid, .schema, .screen-grid, .screen-grid.three, .screen-grid.role-pair { grid-template-columns: 1fr; } .flow { grid-template-columns: 1fr; } .flow-step:not(:last-child)::after { top: auto; right: 50%; bottom: -21px; transform: rotate(90deg); } .architecture { grid-template-columns: 1fr; } .arch-icon { transform: rotate(90deg); } .tech-row { grid-template-columns: repeat(2, 1fr); } .relation { grid-column: auto; flex-wrap: wrap; } .quality-grid, .rubric, .visual-list { grid-template-columns: 1fr; } }
         @media print {
             @page { size: 13.333in 7.5in; margin: 0; }
             html, body { width: 13.333in; background: white; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
@@ -234,17 +239,27 @@
     <section class="slide">
         <div class="topline"><div class="brand"><span class="brand-mark">C</span>carepoint</div><span>12 &nbsp; / &nbsp; ROLE WORKFLOWS</span></div>
         <div class="title-block"><div class="kicker">THE COMPLETE CARE JOURNEY</div><h2>One connected experience.</h2><p class="lead">The application supports discovery, booking, clinical documentation, follow-up and feedback across the care team.</p></div>
-        <div class="screen-grid three">
+        <div class="screen-grid role-pair">
             <div class="screen-frame"><img src="screenshots/demo-patient-dashboard.png" alt="Patient dashboard captured from a fictional local demo account"></div>
             <div class="screen-frame"><img src="screenshots/demo-doctor-appointments.png" alt="Doctor appointment management captured from a fictional local demo account"></div>
-            <div class="screen-frame"><img src="screenshots/demo-admin-dashboard.png" alt="Administrator dashboard captured from the fictional local demo"></div>
         </div>
-        <div class="screen-caption"><strong>Verified local workflows</strong>Patient booking, doctor availability and visit documentation, and clinic oversight were tested with fictional local demo accounts and synthetic data.</div>
+        <div class="screen-caption"><strong>Patient and doctor workflows</strong>Patients can follow appointments and records; doctors publish availability, coordinate visits and document care. Captures use fictional demo accounts and synthetic data.</div>
         <div class="footline"><span>LIVE DEMO CAPTURES: docs/screenshots/demo-*.png</span><span>12</span></div>
     </section>
 
     <section class="slide">
-        <div class="topline"><div class="brand"><span class="brand-mark">C</span>carepoint</div><span>13 &nbsp; / &nbsp; SECURITY &amp; QUALITY</span></div>
+        <div class="topline"><div class="brand"><span class="brand-mark">C</span>carepoint</div><span>13 &nbsp; / &nbsp; ADMIN WORKSPACE</span></div>
+        <div class="title-block"><div class="kicker">CLINIC OPERATIONS</div><h2>Manage people and monitor activity.</h2><p class="lead">Administrator tools combine account management, scheduling and clinic-wide insight.</p></div>
+        <div class="screen-grid admin-evidence">
+            <div class="screen-frame"><img src="screenshots/demo-admin-dashboard.png" alt="Administrator clinic overview captured from a fictional local demo"></div>
+            <div class="screen-caption"><strong>Admin overview</strong>The dashboard summarizes clinic accounts and activity. The People page adds name/email search and role and access-status filters. Date indexes support monthly account and appointment analytics.</div>
+        </div>
+        <div class="callout"><strong>Clinic controls</strong><span>Create and manage accounts, schedule within published availability, and configure clinic contact details and appointment duration.</span></div>
+        <div class="footline"><span>ADMIN WORKSPACE: account filters &amp; analytics</span><span>13</span></div>
+    </section>
+
+    <section class="slide">
+        <div class="topline"><div class="brand"><span class="brand-mark">C</span>carepoint</div><span>14 &nbsp; / &nbsp; SECURITY &amp; QUALITY</span></div>
         <div class="title-block"><div class="kicker">SAFE BY DESIGN</div><h2>Clear boundaries for every action.</h2><p class="lead">The application applies role checks, input validation, secure passwords, CSRF protection and repository-based data access.</p></div>
         <div class="quality-grid">
             <article class="quality"><span class="quality-icon">✓</span><div><h3>Role-based access</h3><p>Every protected route verifies the signed-in account’s role.</p></div></article>
@@ -254,18 +269,18 @@
             <article class="quality"><span class="quality-icon">✓</span><div><h3>Prepared SQL</h3><p>Repository queries use placeholders and domain-focused methods.</p></div></article>
             <article class="quality"><span class="quality-icon">✓</span><div><h3>Unit tested</h3><p>Core password behavior is covered by JUnit tests.</p></div></article>
         </div>
-        <div class="footline"><span>CODE: src/main/java &middot; TESTS: src/test/java</span><span>13</span></div>
+        <div class="footline"><span>CODE: src/main/java &middot; TESTS: src/test/java &middot; CI: MySQL integration checks</span><span>14</span></div>
     </section>
 
     <section class="slide">
-        <div class="topline"><div class="brand"><span class="brand-mark">C</span>carepoint</div><span>14 &nbsp; / &nbsp; DELIVERY</span></div>
+        <div class="topline"><div class="brand"><span class="brand-mark">C</span>carepoint</div><span>15 &nbsp; / &nbsp; DELIVERY</span></div>
         <div class="title-block"><div class="kicker">READY FOR REVIEW</div><h2>Build, test and present.</h2><p class="lead">The Maven project can be compiled and tested, then served locally with Jetty for demonstration.</p></div>
         <div class="rubric">
             <div class="rubric-box"><h3>Build and verify</h3><ul><li><code>mvn clean test package</code></li><li>Verify Java compilation and JUnit results</li><li>Run the packaged WAR with Jetty</li><li>Confirm the database settings are available</li></ul></div>
             <div class="rubric-box"><h3>Submission handoff</h3><ul><li>Push the repository to a reviewer-accessible GitHub URL</li><li>Include the application README and database schema</li><li>Share this PDF and the screenshot collection</li><li>Document setup steps and use test-only accounts for demos</li></ul></div>
         </div>
         <div class="final-note"><strong>Carepoint Healthcare</strong><span>Academic demonstration only. No real patient information is included in this presentation.</span></div>
-        <div class="footline"><span>CAREPOINT &nbsp; / &nbsp; PROJECT PRESENTATION</span><span>14</span></div>
+        <div class="footline"><span>CAREPOINT &nbsp; / &nbsp; PROJECT PRESENTATION</span><span>15</span></div>
     </section>
 </body>
 </html>

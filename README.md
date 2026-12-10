@@ -21,7 +21,8 @@ A Java web application for coordinating patient appointments and clinic operatio
 - Public Carepoint home page with separate Patients, Doctors, Clinics, and How it works pages, plus clear sign-up and sign-in paths.
 - Patient registration, sign-in, contact and password updates, appointment booking/rescheduling/cancellation, doctor-shared records, patient-managed health history, and post-visit feedback.
 - Doctor-managed weekly appointment agenda, minute-precision availability, appointment status updates, editable visit notes, and patient rating summaries.
-- Administrator tools for creating, editing, deactivating, and deleting accounts across all roles; scheduling appointments for patients; configuring clinic identity and public contact details; setting appointment lengths; and viewing monthly activity analytics.
+- Administrator tools for creating, editing, deactivating, and deleting accounts across all roles; searching accounts by name or email and filtering by role or access status; scheduling appointments for patients; configuring clinic identity and public contact details; setting appointment lengths; and viewing monthly activity analytics.
+- Analytics indexes for appointment dates and account registration dates, added safely during startup for existing databases.
 - Responsive public pages and workspaces with a decorative ECG trace on the home page.
 - Role-scoped database queries, prepared statements, salted PBKDF2 password hashes, session ID rotation, CSRF checks, and security response headers.
 
@@ -138,7 +139,7 @@ src/test/java                         Unit tests
 
 ## Presentation deliverables
 
-The Review 2 presentation is included as [PDF](docs/presentation.pdf) and [PowerPoint](docs/presentation.pptx), with 14 source slides and screenshots under `docs/`. To rebuild both files from the rendered slides, install Pillow and `python-pptx`, then run `python docs/build_presentation.py` from the project root. The generator discovers all `slide-*.png` files and writes the outputs next to the source slides.
+The Review 2 presentation is included as [PDF](docs/presentation.pdf) and [PowerPoint](docs/presentation.pptx), with 15 source slides and screenshots under `docs/`. To rebuild both files from the rendered slides, install Pillow and `python-pptx`, then run `python docs/build_presentation.py` from the project root. The generator discovers all `slide-*.png` files and writes the outputs next to the source slides.
 
 ## Application screenshots
 
@@ -166,14 +167,14 @@ Signed-in workflow captures use fictional demo accounts and synthetic notes; no 
 - **Core Java:** Repository results use typed collections and generics; streams support filtering, aggregation, and dashboard calculations. Validation failures and JDBC failures use explicit exceptions and are reported by the web layer.
 - **JDBC and persistence:** Repository classes use prepared statements for parameterized SQL. Appointment rescheduling and multi-setting updates use transactions.
 - **Servlets and web integration:** Annotation-mapped servlets handle role-specific routes and form actions; JSP views render dashboards; the security filter applies shared request protections.
-- **Tests:** Unit tests cover password hashing. The database integration test covers booking, status changes, rescheduling, medical records, patient history, user operations, analytics, and clinic settings. To run it against the local MySQL database, first set the `DB_*` connection variables as shown above, then run:
+- **Tests:** Unit tests cover password hashing and repository input validation. MySQL integration tests cover booking, status changes, rescheduling, medical records, patient history, user operations and filters, availability ownership, analytics indexes, and clinic settings. To run them against the local MySQL database, first set the `DB_*` connection variables as shown above, then run:
 
 ```powershell
 $env:DB_INTEGRATION_TESTS = 'true'
 mvn clean test package
 ```
 
-The integration test creates uniquely named temporary accounts and removes its test records afterward.
+The integration tests create uniquely named temporary accounts and remove their test records afterward.
 
 GitHub Actions runs the unit and MySQL integration tests for pushes and pull requests using an isolated MySQL 8 service.
 
