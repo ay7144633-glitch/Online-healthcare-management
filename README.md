@@ -2,6 +2,13 @@
 
 A Java web application for coordinating patient appointments and clinic operations. It uses Jakarta Servlets, JSP, JDBC, and MySQL, with Maven and Jetty for local development.
 
+## Project team and contributions
+
+- **[SPARSH ARORA](https://github.com/aalookaparatha112-debug)** — Testing and project presentation.
+- **[ADARSH SINGH](https://github.com/technorider533-cmyk)** — Database and backend.
+- **[DURGESH KUMAR MANDAL](https://github.com/amazingbrawling-prog)** — Doctor workspace and administrator workspace.
+- **[ANURAG YADAV](https://github.com/ay7144633-glitch)** — Public site and patient portal.
+
 ## Features
 
 - Public Carepoint home page with separate Patients, Doctors, Clinics, and How it works pages, plus clear sign-up and sign-in paths.
@@ -122,6 +129,30 @@ src/main/webapp/assets                Responsive styles, page scripts, and ECG g
 src/test/java                         Unit tests
 ```
 
+## Presentation deliverables
+
+The Review 2 presentation is included as [PDF](docs/presentation.pdf) and [PowerPoint](docs/presentation.pptx), with 14 source slides and screenshots under `docs/`. To rebuild both files from the rendered slides, install Pillow and `python-pptx`, then run `python docs/build_presentation.py` from the project root. The generator discovers all `slide-*.png` files and writes the outputs next to the source slides.
+
+## Application screenshots
+
+- [Patient information page](docs/screenshots/patient-page.png)
+- [Doctor information page](docs/screenshots/doctor-page.png)
+- [Clinic information page](docs/screenshots/clinic-page.png)
+- [How it works page](docs/screenshots/how-it-works.png)
+- [Patient page on mobile](docs/screenshots/mobile-patient-page.png)
+
+Signed-in workflow captures use fictional demo accounts and synthetic notes; no passwords are included:
+
+- [Patient dashboard](docs/screenshots/demo-patient-dashboard.png)
+- [Patient appointments](docs/screenshots/demo-patient-appointments.png)
+- [Patient medical records](docs/screenshots/demo-patient-records.png)
+- [Doctor dashboard](docs/screenshots/demo-doctor-dashboard.png)
+- [Doctor appointments](docs/screenshots/demo-doctor-appointments.png)
+- [Doctor availability](docs/screenshots/demo-doctor-availability.png)
+- [Administrator dashboard](docs/screenshots/demo-admin-dashboard.png)
+- [Administrator people management](docs/screenshots/demo-admin-people.png)
+- [Administrator clinic settings](docs/screenshots/demo-admin-settings.png)
+
 ## Java web rubric guide
 
 - **Object-oriented design:** Servlets extend `HttpServlet`; `SecurityFilter` and `DatabaseListener` implement Jakarta interfaces. Immutable Java records model users, appointments, feedback, records, and analytics.
@@ -136,6 +167,8 @@ mvn clean test package
 ```
 
 The integration test creates uniquely named temporary accounts and removes its test records afterward.
+
+GitHub Actions runs the unit and MySQL integration tests for pushes and pull requests using an isolated MySQL 8 service.
 
 ## Submission checklist
 

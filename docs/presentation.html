@@ -86,6 +86,8 @@
         .screen-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 18px; align-items: stretch; margin-top: 20px; }
         .screen-frame { overflow: hidden; background: var(--soft); border: 1px solid var(--line); border-radius: 6px; }
         .screen-frame img { display: block; width: 100%; height: auto; }
+        .public-page-slide .screen-frame { height: 335px; }
+        .public-page-slide .screen-frame img { height: 100%; object-fit: cover; object-position: top; }
         .screen-caption { padding: 12px 14px; color: var(--muted); background: var(--soft); border-radius: 5px; font-size: 9pt; line-height: 1.45; }
         .screen-caption strong { display: block; margin-bottom: 4px; color: var(--ink); font-size: 11pt; }
         .screen-grid.three { grid-template-columns: repeat(3, 1fr); }
@@ -188,7 +190,7 @@
         <div class="footline"><span>CAREPOINT &nbsp; / &nbsp; PROJECT PRESENTATION</span><span>06</span></div>
     </section>
 
-    <section class="slide">
+    <section class="slide public-page-slide">
         <div class="topline"><div class="brand"><span class="brand-mark">C</span>carepoint</div><span>07 &nbsp; / &nbsp; PRODUCT EXPERIENCE</span></div>
         <div class="title-block"><div class="kicker">PUBLIC PORTAL</div><h2>A clear first impression.</h2><p class="lead">The landing page explains the value of the system and provides direct access to account creation and sign-in.</p></div>
         <div class="screen-grid"><div class="screen-frame"><img src="screenshots/landing-page.png" alt="Carepoint landing page"></div><div class="screen-caption"><strong>What visitors see first</strong>Clear messaging, patient and clinician roles, a responsive feature overview, and a prominent account creation path.</div></div>
@@ -208,24 +210,24 @@
         <div class="footline"><span>SCREENSHOTS: docs/screenshots</span><span>08</span></div>
     </section>
 
-    <section class="slide">
-        <div class="topline"><div class="brand"><span class="brand-mark">C</span>carepoint</div><span>09 &nbsp; / &nbsp; PATIENT DASHBOARD</span></div>
-        <div class="title-block"><div class="kicker">PATIENT WORKSPACE</div><h2>Care at a glance.</h2><p class="lead">Patients can review upcoming appointments, access shared records, and move into schedule or profile actions.</p></div>
-        <div class="screen-grid"><div class="screen-frame"><img src="screenshots/patient-page.png" alt="Patient dashboard"></div><div class="screen-caption"><strong>Patient focus</strong>Appointment status, medical record access and available clinician discovery are grouped into clear, role-specific views.</div></div>
+    <section class="slide public-page-slide">
+        <div class="topline"><div class="brand"><span class="brand-mark">C</span>carepoint</div><span>09 &nbsp; / &nbsp; PATIENT EXPERIENCE</span></div>
+        <div class="title-block"><div class="kicker">PUBLIC PATIENT PAGE</div><h2>A clear place to start.</h2><p class="lead">Patients can learn how to access appointments, records and account features before signing in.</p></div>
+        <div class="screen-grid"><div class="screen-frame"><img src="screenshots/patient-page.png" alt="Public patient information page"></div><div class="screen-caption"><strong>Patient overview</strong>This public page explains appointment requests, health history and account actions for patients exploring the service.</div></div>
         <div class="footline"><span>SCREENSHOT: docs/screenshots/patient-page.png</span><span>09</span></div>
     </section>
 
-    <section class="slide">
-        <div class="topline"><div class="brand"><span class="brand-mark">C</span>carepoint</div><span>10 &nbsp; / &nbsp; DOCTOR DASHBOARD</span></div>
-        <div class="title-block"><div class="kicker">CLINICAL WORKSPACE</div><h2>Every visit, organized.</h2><p class="lead">Doctors can publish availability, review scheduled visits, record clinical notes and manage patient-facing follow-up.</p></div>
-        <div class="screen-grid"><div class="screen-frame"><img src="screenshots/doctor-page.png" alt="Doctor dashboard"></div><div class="screen-caption"><strong>Clinical focus</strong>Visit workflows and record actions are separated from patient account management and platform administration.</div></div>
+    <section class="slide public-page-slide">
+        <div class="topline"><div class="brand"><span class="brand-mark">C</span>carepoint</div><span>10 &nbsp; / &nbsp; DOCTOR EXPERIENCE</span></div>
+        <div class="title-block"><div class="kicker">PUBLIC DOCTOR PAGE</div><h2>A clear view of clinical work.</h2><p class="lead">Doctors can review how availability, appointments and visit documentation fit into the care workflow.</p></div>
+        <div class="screen-grid"><div class="screen-frame"><img src="screenshots/doctor-page.png" alt="Public doctor information page"></div><div class="screen-caption"><strong>Doctor overview</strong>This public page introduces the clinical workflow; a signed-in doctor workflow is shown on the next slide.</div></div>
         <div class="footline"><span>SCREENSHOT: docs/screenshots/doctor-page.png</span><span>10</span></div>
     </section>
 
-    <section class="slide">
-        <div class="topline"><div class="brand"><span class="brand-mark">C</span>carepoint</div><span>11 &nbsp; / &nbsp; ADMIN DASHBOARD</span></div>
-        <div class="title-block"><div class="kicker">PLATFORM OPERATIONS</div><h2>Administration without the noise.</h2><p class="lead">Administrators can manage users, clinics, appointment activity, platform settings and operational reporting.</p></div>
-        <div class="screen-grid"><div class="screen-frame"><img src="screenshots/clinic-page.png" alt="Clinic administration page"></div><div class="screen-caption"><strong>Platform focus</strong>Clinic configuration and user management sit alongside the system-wide activity overview.</div></div>
+    <section class="slide public-page-slide">
+        <div class="topline"><div class="brand"><span class="brand-mark">C</span>carepoint</div><span>11 &nbsp; / &nbsp; CLINIC INFORMATION</span></div>
+        <div class="title-block"><div class="kicker">PUBLIC CLINIC PAGE</div><h2>Clinic operations, clearly explained.</h2><p class="lead">Clinic teams can review account, scheduling and configuration capabilities before signing in.</p></div>
+        <div class="screen-grid"><div class="screen-frame"><img src="screenshots/clinic-page.png" alt="Public clinic information page"></div><div class="screen-caption"><strong>Clinic overview</strong>This public page introduces the administrator tools for managing accounts, appointments, clinic settings and activity trends.</div></div>
         <div class="footline"><span>SCREENSHOT: docs/screenshots/clinic-page.png</span><span>11</span></div>
     </section>
 
@@ -233,12 +235,12 @@
         <div class="topline"><div class="brand"><span class="brand-mark">C</span>carepoint</div><span>12 &nbsp; / &nbsp; ROLE WORKFLOWS</span></div>
         <div class="title-block"><div class="kicker">THE COMPLETE CARE JOURNEY</div><h2>One connected experience.</h2><p class="lead">The application supports discovery, booking, clinical documentation, follow-up and feedback across the care team.</p></div>
         <div class="screen-grid three">
-            <div class="screen-frame"><img src="dashboard-preview-patient.svg" alt="Patient dashboard interface preview"></div>
-            <div class="screen-frame"><img src="dashboard-preview-doctor.svg" alt="Doctor dashboard interface preview"></div>
-            <div class="screen-frame"><img src="dashboard-preview-admin.svg" alt="Administrator dashboard interface preview"></div>
+            <div class="screen-frame"><img src="screenshots/demo-patient-dashboard.png" alt="Patient dashboard captured from a fictional local demo account"></div>
+            <div class="screen-frame"><img src="screenshots/demo-doctor-appointments.png" alt="Doctor appointment management captured from a fictional local demo account"></div>
+            <div class="screen-frame"><img src="screenshots/demo-admin-dashboard.png" alt="Administrator dashboard captured from the fictional local demo"></div>
         </div>
-        <div class="screen-caption"><strong>Interface previews</strong>These three dashboard visuals are intentionally labeled as mockups and contain no real patient or operational data.</div>
-        <div class="footline"><span>PREVIEWS: docs/dashboard-preview-*.svg</span><span>12</span></div>
+        <div class="screen-caption"><strong>Verified local workflows</strong>Patient booking, doctor availability and visit documentation, and clinic oversight were tested with fictional local demo accounts and synthetic data.</div>
+        <div class="footline"><span>LIVE DEMO CAPTURES: docs/screenshots/demo-*.png</span><span>12</span></div>
     </section>
 
     <section class="slide">
@@ -260,7 +262,7 @@
         <div class="title-block"><div class="kicker">READY FOR REVIEW</div><h2>Build, test and present.</h2><p class="lead">The Maven project can be compiled and tested, then served locally with Jetty for demonstration.</p></div>
         <div class="rubric">
             <div class="rubric-box"><h3>Build and verify</h3><ul><li><code>mvn clean test package</code></li><li>Verify Java compilation and JUnit results</li><li>Run the packaged WAR with Jetty</li><li>Confirm the database settings are available</li></ul></div>
-            <div class="rubric-box"><h3>Submission handoff</h3><ul><li>Push the repository to a reviewer-accessible GitHub URL</li><li>Include the application README and database schema</li><li>Share this PDF and the screenshot collection</li><li>Record the exact run instructions and demo credentials</li></ul></div>
+            <div class="rubric-box"><h3>Submission handoff</h3><ul><li>Push the repository to a reviewer-accessible GitHub URL</li><li>Include the application README and database schema</li><li>Share this PDF and the screenshot collection</li><li>Document setup steps and use test-only accounts for demos</li></ul></div>
         </div>
         <div class="final-note"><strong>Carepoint Healthcare</strong><span>Academic demonstration only. No real patient information is included in this presentation.</span></div>
         <div class="footline"><span>CAREPOINT &nbsp; / &nbsp; PROJECT PRESENTATION</span><span>14</span></div>
