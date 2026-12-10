@@ -16,6 +16,7 @@ import java.util.Map;
 
 import com.healthcare.model.AnalyticsPoint;
 import com.healthcare.model.Appointment;
+import com.healthcare.model.BusyInterval;
 import com.healthcare.model.User;
 
 /** Reads and updates appointments, including booking rules and dashboard analytics. */
@@ -76,6 +77,33 @@ public class AppointmentRepository {
             }
         }
         return appointments;
+    }
+
+    /** Lists occupied clinician intervals in a range without returning patient information. */
+    public List<BusyInterval> listBusyIntervals(LocalDateTime rangeStart, LocalDateTime rangeEnd)
+            throws SQLException {
+        if (rangeStart == null || rangeEnd == null || !rangeEnd.isAfter(rangeStart)) {
+            throw new IllegalArgumentException("Choose a valid interval range.");
+        }
+        String sql = "SELECT doctor_id, appointment_at, "
+                + "TIMESTAMPADD(MINUTE, duration_minutes, appointment_at) AS appointment_end "
+                + "FROM appointments WHERE status <> 'CANCELLED' AND appointment_at < ? "
+                + "AND TIMESTAMPADD(MINUTE, duration_minutes, appointment_at) > ? "
+                + "ORDER BY appointment_at";
+        List<BusyInterval> intervals = new ArrayList<>();
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setTimestamp(1, Timestamp.valueOf(rangeEnd));
+            statement.setTimestamp(2, Timestamp.valueOf(rangeStart));
+            try (ResultSet results = statement.executeQuery()) {
+                while (results.next()) {
+                    intervals.add(new BusyInterval(results.getLong("doctor_id"),
+                            results.getTimestamp("appointment_at").toLocalDateTime(),
+                            results.getTimestamp("appointment_end").toLocalDateTime()));
+                }
+            }
+        }
+        return intervals;
     }
 
     /** Creates an appointment only when both accounts, availability, and clinician time are valid. */

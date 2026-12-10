@@ -17,7 +17,7 @@ import com.healthcare.model.User;
 public class AvailabilityRepository {
     /** Lists all availability windows published by one doctor. */
     public List<Availability> listFor(User doctor) throws SQLException {
-        String sql = "SELECT id, available_from, available_to, NULL AS doctor_name, NULL AS specialty "
+        String sql = "SELECT id, doctor_id, available_from, available_to, NULL AS doctor_name, NULL AS specialty "
             + "FROM doctor_availability WHERE doctor_id = ? ORDER BY available_from";
         List<Availability> blocks = new ArrayList<>();
         try (Connection connection = Database.getConnection(); PreparedStatement statement = connection.prepareStatement(sql)) {
@@ -33,7 +33,8 @@ public class AvailabilityRepository {
 
     /** Lists future availability windows for active doctors for booking forms. */
     public List<Availability> listUpcoming() throws SQLException {
-        String sql = "SELECT a.id, a.available_from, a.available_to, u.full_name AS doctor_name, u.specialty "
+        String sql = "SELECT a.id, a.doctor_id, a.available_from, a.available_to, "
+                + "u.full_name AS doctor_name, u.specialty "
                 + "FROM doctor_availability a JOIN users u ON u.id = a.doctor_id "
                 + "WHERE u.active = TRUE AND a.available_to > NOW() ORDER BY a.available_from";
         List<Availability> blocks = new ArrayList<>();
@@ -80,8 +81,9 @@ public class AvailabilityRepository {
 
     /** Converts the current database row into an availability model. */
     private Availability mapAvailability(ResultSet results) throws SQLException {
-        return new Availability(results.getLong("id"), results.getTimestamp("available_from").toLocalDateTime(),
-                results.getTimestamp("available_to").toLocalDateTime(), results.getString("doctor_name"),
-                results.getString("specialty"));
+        return new Availability(results.getLong("id"), results.getLong("doctor_id"),
+                results.getTimestamp("available_from").toLocalDateTime(),
+                results.getTimestamp("available_to").toLocalDateTime(),
+                results.getString("doctor_name"), results.getString("specialty"));
     }
 }

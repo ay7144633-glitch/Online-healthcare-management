@@ -17,8 +17,21 @@
 .appointment-day-visit > strong { color: #18332e; font-size: 10px; }
 .appointment-day-visit > span { color: #52665d; font-size: 10px; overflow-wrap: anywhere; }
 .appointment-day-visit > small { justify-self: start; font-size: 8px; }
+.suggested-slots { display: grid; gap: 10px; }
+.suggested-slot { display: grid; grid-template-columns: minmax(130px, .7fr) minmax(120px, .6fr) minmax(300px, 1.7fr); align-items: center; gap: 14px; padding: 13px; background: #f7faf7; border: 1px solid #e8eee9; border-radius: 5px; }
+.suggested-slot-doctor strong, .suggested-slot-doctor small, .suggested-slot-time strong, .suggested-slot-time small { display: block; }
+.suggested-slot-doctor strong, .suggested-slot-time strong { color: var(--ink); font-size: 11px; }
+.suggested-slot-doctor small, .suggested-slot-time small { margin-top: 4px; color: var(--muted); font-size: 10px; }
+.suggested-slot-form { display: flex; align-items: end; gap: 9px; }
+.suggested-slot-form label { display: grid; flex: 1; gap: 5px; color: #52665d; font-size: 10px; font-weight: 700; }
+.suggested-slot-form input { min-width: 100px; min-height: 34px; }
+.suggested-slot-form .button { flex: 0 0 auto; }
+.suggested-slot-note { margin: 12px 0 0; color: #7d8b84; font-size: 10px; line-height: 1.5; }
 @media (max-width: 700px) {
     .availability-time-fields { grid-template-columns: 1fr; gap: 14px; }
     .availability-presets { gap: 7px; }
     .availability-presets-label { flex-basis: 100%; }
+    .suggested-slot { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .suggested-slot-form { grid-column: 1 / -1; flex-direction: column; align-items: stretch; }
+    .suggested-slot-form .button { width: 100%; }
 }

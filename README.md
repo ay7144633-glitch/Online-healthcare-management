@@ -20,6 +20,7 @@ A Java web application for coordinating patient appointments and clinic operatio
 
 - Public Carepoint home page with separate Patients, Doctors, Clinics, and How it works pages, plus clear sign-up and sign-in paths.
 - Patient registration, sign-in, contact and password updates, appointment booking/rescheduling/cancellation, doctor-shared records, patient-managed health history, and post-visit feedback.
+- Patient booking suggests the next open times from published clinician availability, appointment length, and existing bookings; every suggestion is rechecked when submitted.
 - Doctor-managed weekly appointment agenda, minute-precision availability, appointment status updates, editable visit notes, and patient rating summaries.
 - Administrator tools for creating, editing, deactivating, and deleting accounts across all roles; searching accounts by name or email and filtering by role or access status; scheduling appointments for patients; configuring clinic identity and public contact details; setting appointment lengths; and viewing monthly activity analytics.
 - Analytics indexes for appointment dates and account registration dates, added safely during startup for existing databases.
@@ -129,12 +130,13 @@ The home page includes a decorative ECG line that draws from left to right in a 
 ```text
 database/schema.sql                    MySQL schema
 src/main/java/com/healthcare/data      JDBC repositories and database setup
-src/main/java/com/healthcare/model    Domain records
-src/main/java/com/healthcare/web      Servlets, security filter, startup listener
-src/main/java/com/healthcare/util     Password hashing
-src/main/webapp/WEB-INF/views         JSP pages, kept outside the public web root
-src/main/webapp/assets                Responsive styles, page scripts, and ECG graphic
-src/test/java                         Unit tests
+src/main/java/com/healthcare/model     Domain records
+src/main/java/com/healthcare/service   Appointment slot planning
+src/main/java/com/healthcare/web       Servlets, security filter, startup listener
+src/main/java/com/healthcare/util      Password hashing
+src/main/webapp/WEB-INF/views          JSP pages, kept outside the public web root
+src/main/webapp/assets                 Responsive styles, page scripts, and ECG graphic
+src/test/java                          Unit and MySQL integration tests
 ```
 
 ## Presentation deliverables
@@ -167,7 +169,7 @@ Signed-in workflow captures use fictional demo accounts and synthetic notes; no 
 - **Core Java:** Repository results use typed collections and generics; streams support filtering, aggregation, and dashboard calculations. Validation failures and JDBC failures use explicit exceptions and are reported by the web layer.
 - **JDBC and persistence:** Repository classes use prepared statements for parameterized SQL. Appointment rescheduling and multi-setting updates use transactions.
 - **Servlets and web integration:** Annotation-mapped servlets handle role-specific routes and form actions; JSP views render dashboards; the security filter applies shared request protections.
-- **Tests:** Unit tests cover password hashing and repository input validation. MySQL integration tests cover booking, status changes, rescheduling, medical records, patient history, user operations and filters, availability ownership, analytics indexes, and clinic settings. To run them against the local MySQL database, first set the `DB_*` connection variables as shown above, then run:
+- **Tests:** Unit tests cover password hashing, repository input validation, and appointment-slot planning for conflicts, booking horizons, and duplicate availability windows. MySQL integration tests cover booking, occupied-slot queries, status changes, rescheduling, medical records, patient history, user operations and filters, availability ownership, analytics indexes, and clinic settings. To run them against the local MySQL database, first set the `DB_*` connection variables as shown above, then run:
 
 ```powershell
 $env:DB_INTEGRATION_TESTS = 'true'

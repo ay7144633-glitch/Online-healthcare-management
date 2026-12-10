@@ -18,6 +18,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 
 import com.healthcare.model.Appointment;
+import com.healthcare.model.BusyInterval;
 import com.healthcare.model.MedicalRecord;
 import com.healthcare.model.User;
 
@@ -68,6 +69,8 @@ class AppointmentInteractionIntegrationTest {
                     .filter(appointment -> appointment.reason().equals("Integration test visit"))
                     .findFirst().orElseThrow();
             assertEquals("PENDING", booked.status());
+            assertTrue(appointments.listBusyIntervals(appointmentAt.minusHours(1), appointmentAt.plusHours(1))
+                    .contains(new BusyInterval(doctor.id(), appointmentAt, appointmentAt.plusMinutes(30))));
             assertTrue(appointments.listFor(patient).stream()
                     .anyMatch(appointment -> appointment.id() == booked.id()));
             assertThrows(IllegalArgumentException.class,
@@ -108,6 +111,11 @@ class AppointmentInteractionIntegrationTest {
             assertEquals(adminRescheduledAt, appointments.listFor(patient).stream()
                     .filter(appointment -> appointment.id() == adminScheduled.id())
                     .findFirst().orElseThrow().appointmentAt());
+            appointments.updateStatus(patient, adminScheduled.id(), "CANCELLED");
+            assertFalse(appointments.listBusyIntervals(adminRescheduledAt.minusMinutes(1),
+                    adminRescheduledAt.plusMinutes(31)).stream()
+                    .anyMatch(interval -> interval.doctorId() == doctor.id()
+                            && interval.startsAt().equals(adminRescheduledAt)));
 
             records.add(doctor, booked.id(), "Initial diagnosis", "Initial visit note");
             MedicalRecord record = records.listFor(doctor).stream()

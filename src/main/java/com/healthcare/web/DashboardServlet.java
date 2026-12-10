@@ -17,10 +17,12 @@ import com.healthcare.data.MedicalRecordRepository;
 import com.healthcare.data.PatientHistoryRepository;
 import com.healthcare.data.SettingRepository;
 import com.healthcare.data.UserRepository;
+import com.healthcare.model.AnalyticsPoint;
 import com.healthcare.model.Appointment;
 import com.healthcare.model.AppointmentDay;
-import com.healthcare.model.AnalyticsPoint;
+import com.healthcare.model.Availability;
 import com.healthcare.model.User;
+import com.healthcare.service.AppointmentSlotPlanner;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -43,6 +45,7 @@ public class DashboardServlet extends HttpServlet {
     private final FeedbackRepository feedback = new FeedbackRepository();
     private final AvailabilityRepository availability = new AvailabilityRepository();
     private final SettingRepository settings = new SettingRepository();
+    private final AppointmentSlotPlanner slotPlanner = new AppointmentSlotPlanner();
 
     /** Loads data for the requested workspace page and enforces page-level role access. */
     @Override
@@ -93,7 +96,16 @@ public class DashboardServlet extends HttpServlet {
                             .withSecond(0).withNano(0).format(APPOINTMENT_INPUT_FORMAT));
                     if (current.role().equals("PATIENT")) {
                         request.setAttribute("doctors", users.listDoctors());
-                        request.setAttribute("availability", availability.listUpcoming());
+                        List<Availability> upcomingAvailability = availability.listUpcoming();
+                        LocalDateTime earliestStart = LocalDateTime.now().plusMinutes(1)
+                                .withSecond(0).withNano(0);
+                        int appointmentDuration = settings.appointmentDuration();
+                        request.setAttribute("availability", upcomingAvailability);
+                        request.setAttribute("appointmentDuration", appointmentDuration);
+                        request.setAttribute("suggestedAppointmentSlots", slotPlanner.suggest(
+                                upcomingAvailability,
+                                appointments.listBusyIntervals(earliestStart, earliestStart.plusDays(14)),
+                                earliestStart, earliestStart.plusDays(14), appointmentDuration, 5));
                     } else if (current.role().equals("ADMIN")) {
                         request.setAttribute("doctors", users.listDoctors());
                         request.setAttribute("patients", users.listPatients());

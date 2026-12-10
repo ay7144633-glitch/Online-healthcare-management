@@ -12,7 +12,7 @@
         <div class="panel-heading">
             <div>
                 <h2>Request an appointment</h2>
-                <p>Choose a clinician and a time that works for you.</p>
+                <p>Choose a clinician and a time that works for you, or request a suggested opening below.</p>
             </div>
         </div>
         <c:choose>
@@ -57,6 +57,58 @@
                         </button>
                     </div>
                 </form>
+            </c:otherwise>
+        </c:choose>
+    </section>
+
+    <section class="panel">
+        <div class="panel-heading">
+            <div>
+                <h2>Next available times</h2>
+                <p>Suggestions account for published availability, existing appointments, and the clinic's
+                    <c:out value="${appointmentDuration}" />-minute appointment length.</p>
+            </div>
+        </div>
+        <c:choose>
+            <c:when test="${empty suggestedAppointmentSlots}">
+                <div class="empty-state">
+                    <strong>No near-term openings found</strong>
+                    Review published availability or check back later.
+                </div>
+            </c:when>
+            <c:otherwise>
+                <div class="suggested-slots">
+                    <c:forEach var="slot" items="${suggestedAppointmentSlots}">
+                        <article class="suggested-slot">
+                            <div class="suggested-slot-doctor">
+                                <strong><c:out value="${slot.doctorName()}" /></strong>
+                                <c:if test="${not empty slot.specialty()}">
+                                    <small><c:out value="${slot.specialty()}" /></small>
+                                </c:if>
+                            </div>
+                            <div class="suggested-slot-time">
+                                <strong><c:out value="${slot.startsAt().toLocalDate()}" /></strong>
+                                <small><c:out value="${slot.startsAt().toLocalTime()}" /></small>
+                            </div>
+                            <form method="post" action="${ctx}/actions/appointments/book"
+                                  class="suggested-slot-form">
+                                <input type="hidden" name="csrfToken"
+                                       value="<c:out value='${sessionScope.csrfToken}' />">
+                                <input type="hidden" name="returnTo" value="/appointments">
+                                <input type="hidden" name="doctorId" value="${slot.doctorId()}">
+                                <input type="hidden" name="appointmentAt"
+                                       value="${slot.startsAt()}">
+                                <label>
+                                    Reason for visit
+                                    <input type="text" name="reason" maxlength="500" required
+                                           placeholder="Briefly describe your visit">
+                                </label>
+                                <button class="button button-secondary" type="submit">Request this time</button>
+                            </form>
+                        </article>
+                    </c:forEach>
+                </div>
+                <p class="suggested-slot-note">The opening is checked again when you submit; another patient may book it first.</p>
             </c:otherwise>
         </c:choose>
     </section>

@@ -28,6 +28,8 @@ class RepositoryValidationTest {
                 () -> appointments.book(patient.id(), doctor.id(), future, " ", 30));
         assertThrows(IllegalArgumentException.class,
                 () -> appointments.reschedule(patient, 1, null));
+        assertThrows(IllegalArgumentException.class,
+                () -> appointments.listBusyIntervals(future, future));
     }
 
     @Test
