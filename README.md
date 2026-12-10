@@ -141,7 +141,7 @@ The Review 2 presentation is included as [PDF](docs/presentation.pdf) and [Power
 - [How it works page](docs/screenshots/how-it-works.png)
 - [Patient page on mobile](docs/screenshots/mobile-patient-page.png)
 
-Signed-in workflow captures use fictional demo accounts and synthetic notes; no passwords are included. The administrator dashboard on presentation slide 12 remains an illustrative preview, not a live capture:
+Signed-in workflow captures use fictional demo accounts and synthetic notes; no passwords are included:
 
 - [Patient dashboard](docs/screenshots/demo-patient-dashboard.png)
 - [Patient appointments](docs/screenshots/demo-patient-appointments.png)
@@ -149,6 +149,9 @@ Signed-in workflow captures use fictional demo accounts and synthetic notes; no 
 - [Doctor dashboard](docs/screenshots/demo-doctor-dashboard.png)
 - [Doctor appointments](docs/screenshots/demo-doctor-appointments.png)
 - [Doctor availability](docs/screenshots/demo-doctor-availability.png)
+- [Administrator dashboard](docs/screenshots/demo-admin-dashboard.png)
+- [Administrator people management](docs/screenshots/demo-admin-people.png)
+- [Administrator clinic settings](docs/screenshots/demo-admin-settings.png)
 
 ## Java web rubric guide
 
