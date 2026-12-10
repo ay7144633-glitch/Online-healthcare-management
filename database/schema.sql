@@ -12,7 +12,8 @@ CREATE TABLE IF NOT EXISTS users (
     role ENUM('ADMIN', 'DOCTOR', 'PATIENT') NOT NULL,
     specialty VARCHAR(120),
     active BOOLEAN NOT NULL DEFAULT TRUE,
-    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_users_created_at (created_at)
 );
 
 CREATE TABLE IF NOT EXISTS appointments (
@@ -24,6 +25,7 @@ CREATE TABLE IF NOT EXISTS appointments (
     status ENUM('PENDING', 'CONFIRMED', 'COMPLETED', 'CANCELLED') NOT NULL DEFAULT 'PENDING',
     reason VARCHAR(500) NOT NULL,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_appointments_appointment_at (appointment_at),
     INDEX idx_appointment_doctor_time (doctor_id, appointment_at),
     CONSTRAINT fk_appointment_patient FOREIGN KEY (patient_id) REFERENCES users(id),
     CONSTRAINT fk_appointment_doctor FOREIGN KEY (doctor_id) REFERENCES users(id)
